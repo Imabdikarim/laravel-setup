@@ -1,6 +1,6 @@
 <script setup>
 import { RouterView } from 'vue-router';
-import '../css/munaasab-admin.css';
+import '../css/basiit-admin.css'; 
 </script>
 
 <template>

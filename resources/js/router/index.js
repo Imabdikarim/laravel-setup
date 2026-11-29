@@ -21,8 +21,8 @@ router.beforeEach((to) => {
 
 router.afterEach((to) => {
     document.title = to.meta.title
-        ? `${to.meta.title} · Munaasab Admin`
-        : 'Munaasab Admin';
+        ? `${to.meta.title} · Basiit Admin`
+        : 'Basiit Admin';
 });
 
 export default router;

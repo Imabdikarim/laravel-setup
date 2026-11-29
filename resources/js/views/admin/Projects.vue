@@ -114,6 +114,20 @@ function safeUrl(value) {
     }
 }
 
+// Images that failed to load. They are tracked here so Vue swaps in the colour tile itself.
+// (Never remove an <img> by hand: Vue loses track of it and the page stops updating.)
+const brokenImages = ref(new Set());
+
+function imageSrc(project) {
+    const url = safeUrl(project.image_url);
+    return url && !brokenImages.value.has(url) ? url : null;
+}
+
+function markBroken(project) {
+    const url = safeUrl(project.image_url);
+    if (url) brokenImages.value = new Set(brokenImages.value).add(url);
+}
+
 // The project's own colour when it has one, otherwise a steady colour made from the title.
 function artStyle(project) {
     if (/^#[0-9a-f]{6}$/i.test(project.color || '')) {
@@ -445,8 +459,8 @@ onMounted(() => load());
                             <td data-label="Project">
                                 <div class="pj-cell">
                                     <span class="pj-thumb" :style="{ backgroundImage: artStyle(project) }" aria-hidden="true">
-                                        <img v-if="safeUrl(project.image_url)" :src="safeUrl(project.image_url)" alt=""
-                                             loading="lazy" @error="$event.target.remove()">
+                                        <img v-if="imageSrc(project)" :src="imageSrc(project)" alt=""
+                                             loading="lazy" @error="markBroken(project)">
                                         <b v-else>{{ project.title.charAt(0).toUpperCase() }}</b>
                                     </span>
                                     <span class="pj-main">
@@ -499,7 +513,7 @@ onMounted(() => load());
         <dialog ref="viewDialog" class="pj-dialog" aria-labelledby="view-title" @click.self="closeView">
             <div v-if="viewing" class="pj-view">
                 <div class="pj-view-art" :style="{ backgroundImage: artStyle(viewing) }" aria-hidden="true">
-                    <img v-if="safeUrl(viewing.image_url)" :src="safeUrl(viewing.image_url)" alt="" @error="$event.target.remove()">
+                    <img v-if="imageSrc(viewing)" :src="imageSrc(viewing)" alt="" @error="markBroken(viewing)">
                     <b v-else>{{ viewing.title.charAt(0).toUpperCase() }}</b>
                 </div>
 

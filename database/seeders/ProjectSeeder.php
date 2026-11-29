@@ -33,7 +33,7 @@ class ProjectSeeder extends Seeder
             ['Clinic System', '#fb7185', 'heartbeat', 'Healthcare', 'Appointments, consultations, vitals and billing for small practices and polyclinics.'],
             ['Travel Agency', '#22d3ee', 'globe', 'Travel', 'Packages, itineraries, supplier rates, visa files and commissions in one console.'],
             ['POS System', '#f472b6', 'register', 'Retail', 'Blazing-fast counter sales, barcode stock, shift close and live outlet analytics.'],
-            ['Corporate System', '#818cf8', 'briefcase', 'Corporate', 'HR, leave, projects, approval chains and board-ready reporting for head offices.'],
+            ['Corporate System', '#818cf8', 'briefcase', 'Business', 'HR, leave, projects, approval chains and board-ready reporting for head offices.'],
             ['Financial System', '#4ade80', 'chart', 'Finance', 'General ledger, payables, receivables, budgets and consolidated multi-entity accounts.'],
         ];
 
