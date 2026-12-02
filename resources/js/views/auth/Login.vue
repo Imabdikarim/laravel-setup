@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import AdminIcon from "../../components/admin/AdminIcon.vue";
 import BrandMark from "../../components/admin/BrandMark.vue";
 
