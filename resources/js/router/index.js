@@ -1,5 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router';
-import routes from './routes.js';
+import { createRouter, createWebHistory } from "vue-router";
+import routes from "./routes.js";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -8,21 +8,21 @@ const router = createRouter({
 
 router.beforeEach((to) => {
     const canAccessAdmin =
-        document.getElementById('app').dataset.canAccessAdmin === '1';
+        document.getElementById("app").dataset.canAccessAdmin === "1";
 
     if (to.meta.requiresAdmin && !canAccessAdmin) {
-        return { name: 'login' };
+        return { name: "login" };
     }
 
-    if (to.name === 'login' && canAccessAdmin) {
-        return { name: 'admin.dashboard' };
+    if (to.name === "login" && canAccessAdmin) {
+        return { name: "admin.dashboard" };
     }
 });
 
 router.afterEach((to) => {
     document.title = to.meta.title
-        ? `${to.meta.title} · Basiit Admin`
-        : 'Basiit Admin';
+        ? `${to.meta.title} · abdikarim Admin`
+        : "abdikarim Admin";
 });
 
 export default router;

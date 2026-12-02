@@ -1,14 +1,11 @@
 <script setup>
-import { onMounted, ref } from 'vue';
-import AdminIcon from '../../components/admin/AdminIcon.vue';
-import ThemeToggle from '../../components/admin/ThemeToggle.vue';
-import { useTheme } from '../../lib/theme';
+import { ref } from "vue";
+import AdminIcon from "../../components/admin/AdminIcon.vue";
+import BrandMark from "../../components/admin/BrandMark.vue";
 
-useTheme();
-
-const { loginUrl, csrfToken, loginError, oldEmail } = document.getElementById('app').dataset;
-
-const email = ref(oldEmail || '');
+const { loginUrl, csrfToken, loginError, oldEmail } =
+    document.getElementById("app").dataset;
+const email = ref(oldEmail || "");
 const showPassword = ref(false);
 const submitting = ref(false);
 const year = new Date().getFullYear();
@@ -30,78 +27,84 @@ onMounted(() => {
 </script>
 
 <template>
-    <main class="lg">
-        <section class="lg-side">
-            <header class="lg-top">
-                <p class="lg-brand">basiit<span>.</span></p>
-                <ThemeToggle class="lg-theme" />
-            </header>
+    <main class="ma-auth">
+        <div class="ma-auth-art" aria-hidden="true">
+            <div class="ma-orbit ma-orbit--one"></div>
+            <div class="ma-orbit ma-orbit--two"></div>
+            <div class="ma-orbit ma-orbit--three"></div>
+            <div class="ma-orbit-core">
+                <span>m<span>.</span></span>
+            </div>
+            <div class="ma-orbit-satellite ma-orbit-satellite--one"></div>
+            <div class="ma-orbit-satellite ma-orbit-satellite--two"></div>
+        </div>
 
-            <div class="lg-body">
-                <div class="lg-formwrap">
-                    <h1>Welcome back</h1>
-                    <p class="lg-sub">Sign in with your admin account.</p>
-
-                    <form class="lg-form" method="POST" :action="loginUrl" @submit="submitting = true">
-                        <input type="hidden" name="_token" :value="csrfToken">
-
-                        <div class="lg-field">
-                            <label for="admin-email">Email address</label>
-                            <input id="admin-email" type="email" name="email" v-model="email"
-                                   placeholder="you@example.com" autocomplete="username" required
-                                   :aria-invalid="loginError ? 'true' : null"
-                                   :aria-describedby="loginError ? 'login-error' : null">
-                        </div>
-
-                        <div class="lg-field">
-                            <label for="admin-password">Password</label>
-                            <div class="lg-password">
-                                <input id="admin-password" :type="showPassword ? 'text' : 'password'"
-                                       name="password" autocomplete="current-password"
-                                       placeholder="Enter your password" required
-                                       :aria-invalid="loginError ? 'true' : null"
-                                       :aria-describedby="loginError ? 'login-error' : null">
-                                <button class="lg-toggle" type="button"
-                                        :aria-label="showPassword ? 'Hide password' : 'Show password'"
-                                        :aria-pressed="showPassword"
-                                        @click="showPassword = !showPassword">
-                                    <AdminIcon :name="showPassword ? 'eyeOff' : 'eye'" :size="19" />
-                                </button>
-                            </div>
-                        </div>
-
-                        <label class="lg-remember">
-                            <input type="checkbox" name="remember" value="1">
-                            <span>Keep me signed in on this device</span>
-                        </label>
-
-                        <p v-if="loginError" id="login-error" class="lg-error" role="alert">{{ loginError }}</p>
-
-                        <button class="lg-submit" type="submit" :disabled="submitting">
-                            <span>{{ submitting ? 'Signing in…' : 'Sign in' }}</span>
-                            <AdminIcon v-if="!submitting" class="lg-arrow" name="arrow" :size="19" />
-                        </button>
-                    </form>
+        <div class="ma-auth-side">
+            <div class="ma-auth-content">
+                <BrandMark />
+                <div class="ma-auth-heading">
+                    <h1>Sign in</h1>
+                    <p>Use your admin account to access abdikarim.</p>
                 </div>
+
+                <form class="ma-login-form" method="POST" :action="loginUrl">
+                    <input type="hidden" name="_token" :value="csrfToken" />
+
+                    <label class="ma-field" for="admin-email">
+                        <span>Email address</span>
+                        <input
+                            id="admin-email"
+                            type="email"
+                            name="email"
+                            v-model="email"
+                            placeholder="you@example.com"
+                            autocomplete="username"
+                            required
+                        />
+                    </label>
+
+                    <div class="ma-field">
+                        <label for="admin-password">Password</label>
+                        <div class="ma-password-field">
+                            <input
+                                id="admin-password"
+                                :type="showPassword ? 'text' : 'password'"
+                                name="password"
+                                autocomplete="current-password"
+                                placeholder="Enter your password"
+                                required
+                            />
+                            <button
+                                class="ma-icon-button ma-password-toggle"
+                                type="button"
+                                :aria-label="
+                                    showPassword
+                                        ? 'Hide password'
+                                        : 'Show password'
+                                "
+                                @click="showPassword = !showPassword"
+                            >
+                                <AdminIcon
+                                    :name="showPassword ? 'eyeOff' : 'eye'"
+                                    :size="19"
+                                />
+                            </button>
+                        </div>
+                    </div>
+
+                    <p v-if="loginError" class="ma-form-error" role="alert">
+                        {{ loginError }}
+                    </p>
+
+                    <button
+                        class="ma-primary-button ma-login-submit"
+                        type="submit"
+                    >
+                        Sign in <AdminIcon name="arrow" :size="19" />
+                    </button>
+                </form>
             </div>
-
-            <footer class="lg-foot">© {{ year }} basiit</footer>
-        </section>
-
-        <aside class="lg-visual" aria-hidden="true">
-            <div class="lg-grain"></div>
-
-            <div class="lg-copy">
-                <p class="lg-visual-brand">basiit<span>.</span></p>
-                <p class="lg-visual-line">Simple tools for running your site.</p>
-            </div>
-
-            <div class="lg-stage">
-                <div v-for="frame in frames" :key="frame.id" class="lg-frame" :class="`lg-frame--${frame.id}`">
-                    <img v-show="!frame.failed" :src="frame.src" alt="" @error="frame.failed = true">
-                </div>
-            </div>
-        </aside>
+        </div>
     </main>
 </template>
 
