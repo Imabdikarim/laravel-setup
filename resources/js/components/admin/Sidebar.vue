@@ -3,14 +3,16 @@ import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import AdminIcon from "./AdminIcon.vue";
 import { useTheme } from "../../lib/theme";
-import logoLight from "../../../assets/logo.png";
+import logoLight from '../../../assets/lightLogo.png';
+import logoDark from '../../../assets/darkLogo.png';
+ 
+
+const { isDark } = useTheme();
+const logo = computed(() => (isDark.value ? logoDark : logoLight));
 
 defineEmits(["navigate", "close"]);
 defineProps({ compact: Boolean });
-
-const { isDark } = useTheme();
-const logo = logoLight;
-
+ 
 const workspaceLinks = [
     { name: "admin.dashboard", label: "Overview", icon: "overview" },
     { name: "admin.projects", label: "Projects", icon: "projects" },
