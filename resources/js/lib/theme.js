@@ -5,7 +5,7 @@ import './admin-dark.css';
 // Sets data-theme="light|dark" and color-scheme on <html>, and remembers the choice.
 // With no saved choice it follows the system setting.
 
-const KEY = 'basiit-theme';
+const KEY = 'abdikarim-theme';
 const isDark = ref(false);
 let mode = 'system';
 let ready = false;

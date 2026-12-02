@@ -10,7 +10,7 @@
 | and no cookies are shared.
 |
 | For a real launch, replace '*' with your website's address, for example
-| ['https://basiit.com'].
+| ['https://abdikarim   .com'].
 |
 */
 
