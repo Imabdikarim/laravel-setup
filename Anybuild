@@ -11,6 +11,9 @@ config = laravel_config(
     node_package_manager = "npm",
     node_version = "24",
     node_build_command = "npm run build",
+      commands = {
+        "after_deploy": "php artisan migrate --force",
+    },
 )
 
 build = laravel_build(config)
