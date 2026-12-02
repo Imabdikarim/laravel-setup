@@ -23,8 +23,7 @@ public function up(): void
         $table->string('status')->default('draft');
         $table->timestamps();
     });
-}
-    }
+} 
 
     /**
      * Reverse the migrations.
