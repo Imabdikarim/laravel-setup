@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    @php($canAccessAdmin = auth()->user()?->can('access-admin') === true)
+   @php($canAccessAdmin = auth()->check())
     <div id="app" data-login-url="{{ route('login.store', [], false) }}"
         data-logout-url="{{ route('logout', [], false) }}" data-csrf-token="{{ csrf_token() }}"
         data-login-error="{{ $errors->first() }}" data-old-email="{{ old('email') }}"

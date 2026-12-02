@@ -28,7 +28,7 @@ const workspaceLinks = [
                 aria-label="abdikarim, go to overview"
                 @click="$emit('navigate')"
             >
-                <img class="sb-logo  flex justify-start items-start w-32 h-20" :src="logo" alt="" />
+                <img class="sb-logo  flex justify-start items-start w-20 h-18" :src="logo" alt="" />
             </RouterLink>
             <button
                 v-if="compact"
