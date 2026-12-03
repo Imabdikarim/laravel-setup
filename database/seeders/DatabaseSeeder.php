@@ -14,8 +14,8 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        $email = trim((string) env('ADMIN_EMAIL', ''));
-        $password = env('ADMIN_PASSWORD');
+        $email = trim((string) env('abdikarim@gmail.com', ''));
+        $password = env('password');
 
         if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
             throw new RuntimeException('Set a valid ADMIN_EMAIL before running the seeder.');
