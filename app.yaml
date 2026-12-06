@@ -1,3 +1,8 @@
+kind: wasmer.io/App.v0
+name: laravel-setup
+owner: imabdikarim
+package: .
+
 env:
   PROJECT_IMAGE_ROOT: /app/public/storage
 
