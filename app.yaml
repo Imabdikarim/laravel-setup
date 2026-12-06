@@ -2,5 +2,4 @@ env:
   PROJECT_IMAGE_ROOT: /app/public/storage
 
 volumes:
-  - name: project-images
-mount: /app/public/storage
+  - {name: project-images, mount: /app/public/storage}
