@@ -2,8 +2,7 @@
 
 use App\Http\Controllers\Auth\SessionController;
 use Illuminate\Support\Facades\Route;
-
-// Browser routes only. JSON endpoints live in routes/api.php.
+use Illuminate\Support\Facades\Storage;
 
 Route::post('/login', [SessionController::class, 'store'])
     ->middleware('throttle:5,1')
@@ -13,6 +12,14 @@ Route::post('/logout', [SessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
-// Everything else is handled by the Vue app (paths starting with /api are excluded).
+Route::get('/storage/projects/{filename}', function (string $filename) {
+    $disk = Storage::disk('public');
+    $path = 'projects/'.$filename;
+
+    abort_unless($disk->exists($path), 404);
+
+    return $disk->response($path);
+})->where('filename', '[A-Za-z0-9_-]+\.(?:jpe?g|png|webp|gif|bmp)');
+
 Route::view('/{path?}', 'app')
     ->where('path', '^(?!api(?:/|$)).*$');
