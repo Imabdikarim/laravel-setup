@@ -3,4 +3,4 @@ env:
 
 volumes:
   - name: project-images
-    mount: /app/public/storage
+mount: /app/public/storage
