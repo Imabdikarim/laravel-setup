@@ -15,8 +15,7 @@ Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
     Route::apiResource('projects', ProjectController::class);
 });
 
-Route::post('/transactions', [TransactionController::class, 'store'])
-    ->middleware('throttle:10,1');
+Route::post('/transactions', [TransactionController::class, 'store']);
 
-Route::get('/transactions', [TransactionController::class, 'index'])
-    ->middleware('throttle:10,1');
+Route::get('/transactions', [TransactionController::class, 'index']);
+ 
