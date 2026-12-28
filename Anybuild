@@ -15,6 +15,21 @@ config = laravel_config(
         "after_deploy": "php artisan migrate --force",
     },
 )
+compiled = laravel_build(config)
 
-build = laravel_build(config)
-laravel_serve(config, build, name = "laravel-setup")
+build = struct(
+    steps = compiled.steps,
+    serve_deps = [
+        dep("phpix", "8.5", architecture = config.php_architecture)
+        if package.name == "phpix" else package
+        for package in compiled.serve_deps
+    ],
+    mounts = compiled.mounts,
+    env = compiled.env,
+    app = compiled.app,
+    assets = compiled.assets,
+    php = compiled.php,
+    composer = compiled.composer,
+    typecho_usr = compiled.typecho_usr,
+)
+laravel_serve(config, build, name = "laravel-setup")build
