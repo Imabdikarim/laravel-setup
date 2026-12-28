@@ -32,4 +32,4 @@ build = struct(
     composer = compiled.composer,
     typecho_usr = compiled.typecho_usr,
 )
-laravel_serve(config, build, name = "laravel-setup")build
+laravel_serve(config, build, name = "laravel-setup")
